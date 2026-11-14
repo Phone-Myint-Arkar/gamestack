@@ -1,69 +1,42 @@
-import Image from "next/image";
+import Link from "next/link";
+import { pool } from "@/lib/db";
+import GameCard from "@/components/GameCard";
+import { Button } from "@/components/ui/button";
 
-export default function Home() {
+export default async function HomePage() {
+  let games = [];
+  try {
+    const [rows] = await pool.execute("SELECT * FROM games ORDER BY created_at DESC LIMIT 3");
+    games = rows;
+  } catch {}
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-12">
+      <section className="nb-card grid gap-8 p-8 md:grid-cols-[1.3fr_.7fr] md:p-12">
+        <div>
+          <p className="font-bold uppercase tracking-[.2em]">Your next game night starts here</p>
+          <h1 className="mt-4 max-w-2xl text-5xl font-black leading-[1.05] md:text-7xl">PLAY MORE.<br/>BORROW EASY.</h1>
+          <p className="mt-5 max-w-xl text-lg">Discover the club collection, request your favourite board games, and keep your game nights rolling.</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/games">
+              <Button>Explore games</Button>
+            </Link>
+            <Link href="/register">
+              <Button variant="neutral">Join RSU-BGC</Button>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex min-h-52 items-center justify-center text-8xl">
+          <img src="/images/boardgame_hero.png" alt="Board games Hero" className="h-full w-full object-cover"/>
         </div>
-      </main>
+      </section>
+      <section>
+        <div className="mb-5 flex items-end justify-between">
+          <div><p className="text-sm font-bold uppercase tracking-widest">The collection</p><h2 className="text-3xl font-black">Featured games</h2></div>
+          <Link href="/games" className="font-bold underline">View all →</Link>
+        </div>
+        {games.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{games.map(g => <GameCard key={g.id} game={g}/>)}</div> :
+          <div className="nb-card p-8"><p className="font-bold">Your game shelf is waiting.</p><p className="mt-1 text-sm">Add a few sample games in phpMyAdmin to populate this section.</p></div>}
+      </section>
     </div>
   );
 }
