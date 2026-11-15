@@ -35,9 +35,14 @@ const adminLinks = [
     description: "Manage user accounts and permissions.",
   },
   {
-    title: "Staff Management",
-    href: "/admin/staff",
-    description: "Manage staff members.",
+    title: "Game Management",
+    href: "/staff/games",
+    description: "Add, edit and manage board game inventory.",
+  },
+  {
+    title: "Borrowing Requests",
+    href: "/staff/requests",
+    description: "Review and process member borrowing requests.",
   },
 ];
 
@@ -50,7 +55,7 @@ export default async function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="text-2xl font-black tracking-tight">
-          RSU-BGC
+          GameStack.
         </Link>
 
         <NavigationMenu>
@@ -83,7 +88,7 @@ export default async function Navbar() {
                     render={<Link href="/dashboard" />}
                     className={triggerStyle}
                   >
-                    Profile
+                    Dashboard
                   </NavigationMenuLink>
                 </NavigationMenuItem>
 

@@ -2,7 +2,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata = {
-  title: "RSU-BGC",
+  title: "GameStack",
   description: "Board-game club borrowing and inventory system",
 };
 

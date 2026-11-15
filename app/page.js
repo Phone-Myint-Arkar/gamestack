@@ -21,7 +21,7 @@ export default async function HomePage() {
               <Button>Explore games</Button>
             </Link>
             <Link href="/register">
-              <Button variant="neutral">Join RSU-BGC</Button>
+              <Button variant="neutral">Join GameStack</Button>
             </Link>
           </div>
         </div>
