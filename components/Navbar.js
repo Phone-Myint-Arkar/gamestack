@@ -51,11 +51,11 @@ export default async function Navbar() {
 
   return (
     <header className="bg-background">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-12 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between py-2">
 
         {/* Logo */}
         <Link href="/" className="text-2xl font-black tracking-tight">
-          GameStack.
+          <img src="/images/gamestack_logo.png" alt="GameStack Logo" className="h-20 w-auto px-3" />
         </Link>
 
         <NavigationMenu>
