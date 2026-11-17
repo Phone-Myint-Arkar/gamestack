@@ -2,6 +2,17 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 
 export default function BorrowButton({ gameId, disabled }) {
   const [message, setMessage] = useState("");
@@ -23,11 +34,34 @@ export default function BorrowButton({ gameId, disabled }) {
   }
 
   return (
-    <div className="grid gap-2">
-      <button className="nb-button" disabled={disabled || busy} onClick={requestBorrow}>
-        {busy ? "Submitting..." : "Request to borrow"}
-      </button>
+    <Drawer>
+     <DrawerTrigger render={<Button className="w-full">Request to borrow</Button>}>Request to borrow</DrawerTrigger>
+     <DrawerContent>
+    <div className="mx-auto w-[300px]">
+      <DrawerHeader>
+        <DrawerTitle>Request to borrow</DrawerTitle>
+        <DrawerDescription>
+          Are you sure you want to request to borrow this game?
+        </DrawerDescription>
+      </DrawerHeader>
+       <DrawerFooter className="grid grid-cols-2">
+      <Button disabled={disabled || busy} onClick={requestBorrow}>
+        {busy ? "Submitting..." : "Borrow!"}
+      </Button>
       {message && <p className="text-sm font-bold">{message}</p>}
+            <DrawerClose
+              render={
+                <Button
+                  className="bg-secondary-background text-foreground"
+                  variant="noShadow"
+                />
+              }
+            >
+              Cancel
+            </DrawerClose> 
+        </DrawerFooter>
     </div>
+    </DrawerContent>
+    </Drawer>
   );
 }

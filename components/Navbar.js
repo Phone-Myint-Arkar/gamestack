@@ -34,16 +34,6 @@ const adminLinks = [
     href: "/admin/users",
     description: "Manage user accounts and permissions.",
   },
-  {
-    title: "Game Management",
-    href: "/staff/games",
-    description: "Add, edit and manage board game inventory.",
-  },
-  {
-    title: "Borrowing Requests",
-    href: "/staff/requests",
-    description: "Review and process member borrowing requests.",
-  },
 ];
 
 export default async function Navbar() {

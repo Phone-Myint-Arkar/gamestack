@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GameStack — Board Game Club Management & Borrowing System
 
-## Getting Started
+> **School Project Notice:** This project was created as a **School Project** for **DIT205** by **Bready**. It is an academic/coursework web application built for educational purposes and may not be intended for full production deployment without further hardening and testing.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Overview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**GameStack** is a centralized web application designed for a board game club to browse available board games, borrow and return games, and track borrowing history in one place. Its main objective is to replace manual borrowing records with a structured digital system that simplifies game management for both club members and administrators.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Target Users & Roles (RBAC Design)
 
-## Learn More
+GameStack uses **Role-Based Access Control (RBAC)** with three hierarchical roles, where each higher role retains all capabilities of the roles below it:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Club Members**
+   - Browse the game catalog and see what is currently available.
+   - Borrow and return games.
+   - View and maintain a personal borrowing history.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Club Staff**
+   - Includes all Club Member capabilities.
+   - Manage day-to-day borrowing and returning operations.
+   - Track active loans and overdue games without relying on manual records.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Club Admin**
+   - Includes all Club Member and Club Staff capabilities.
+   - Manage users, staff roles, games, and borrowing records.
+   - Keep the game catalog, member accounts, and inventory organized in a single system.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Key Features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Browse Board Games:** View available board games in the club library and check real-time availability.
+- **Borrow & Return Workflow:** Streamlined borrowing and returning flows to replace paper/manual logs.
+- **Borrowing History & Loan Tracking:** Track personal borrowing history for members, plus active loans and overdue items for staff/admins.
+- **Role-Based Access Control (RBAC):** Distinct access levels for Club Members, Club Staff, and Club Admins.
+- **User & Catalog Management:** Administrative tools to organize users, roles, game inventory, and borrowing records.
+
+---
+
+## Current Progress & UI Views
+
+Work in progress covers core user-facing pages:
+- **Landing Page**
+- **Game Library Page**
+- **Game Borrowing Page**
+- **Account Creation Page**
+
+---
+
+## Disclaimer
+
+This is a **School Project** developed for course **DIT205** (by **Bready**). Features, data structures, and workflows reflect academic project requirements and ongoing coursework progress.
