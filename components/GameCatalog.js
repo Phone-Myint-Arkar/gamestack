@@ -32,9 +32,7 @@ export default function GameCatalog() {
   }, []);
 
   const filtered = games.filter((game) =>
-    `${game.title} ${game.category || ""}`
-      .toLowerCase()
-      .includes(query.toLowerCase())
+    game.title.toLowerCase().includes(query.toLowerCase())
   );
 
   const totalPages = Math.ceil(filtered.length / gamesPerPage);

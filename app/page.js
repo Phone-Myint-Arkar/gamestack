@@ -10,7 +10,7 @@ export default async function HomePage() {
 
   try {
     const [rows] = await pool.execute(
-      "SELECT * FROM games ORDER BY created_at DESC LIMIT 3"
+      "SELECT id, title, description, stock, image_url, min_players, max_players, play_time FROM games ORDER BY created_at DESC LIMIT 3"
     );
     games = rows;
   } catch {}

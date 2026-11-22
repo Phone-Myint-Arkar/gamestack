@@ -16,7 +16,7 @@ export default function GameCard({ game }) {
     <Card className="flex h-full flex-col overflow-hidden gap-0 p-0">
 
       {/* Game Cover */}
-      <div className="aspect-square w-full overflow-hidden border-b-2 border-border">
+      <div className="aspect-square w-full overflow-hidden border-b-2 border-border p-4">
         {game.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -33,10 +33,6 @@ export default function GameCard({ game }) {
 
       {/* Game Information */}
       <CardHeader className="p-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          {game.category || "Board Game"}
-        </p>
-
         <CardTitle className="text-xl font-black">
           {game.title}
         </CardTitle>

@@ -18,7 +18,7 @@ export default async function GameDetailPage({ params }) {
   const { id } = await params;
 
   const [rows] = await pool.execute(
-    "SELECT * FROM games WHERE id = ? LIMIT 1",
+    "SELECT id, title, description, stock, image_url, min_players, max_players, play_time FROM games WHERE id = ? LIMIT 1",
     [id]
   );
 
@@ -38,94 +38,96 @@ export default async function GameDetailPage({ params }) {
       </Button>
     </Link>
 
-      {/* Game Details Card */}
-      <Card className="overflow-hidden">
 
-        {/* Game Cover */}
-        <div className="h-72 w-full overflow-hidden border-b-2 border-border bg-blue-200">
-          {game.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={game.image_url}
-              alt={game.title}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-8xl">
-              🎲
-            </div>
-          )}
+{/* Game Details Card */}
+<Card className="overflow-hidden">
+
+  {/* Game Cover + Information */}
+  <div className="flex flex-col sm:flex-row">
+
+    {/* Game Cover */}
+    <div className="aspect-square w-full shrink-0 overflow-hidden border-b-2 border-border sm:w-64 sm:border-b-0 sm:border-r-2 p-4">
+      {game.image_url ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={game.image_url}
+          alt={game.title}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <div className="flex h-full items-center justify-center text-8xl">
+          🎲
         </div>
+      )}
+    </div>
 
-        {/* Game Information */}
-        <CardHeader>
-          <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-            {game.category || "Board Game"}
-          </p>
+    {/* Game Information */}
+    <CardHeader className="flex-1 justify-center pt-4">
+      <CardTitle className="text-3xl font-black">
+        {game.title}
+      </CardTitle>
 
-          <CardTitle className="text-4xl font-black">
-            {game.title}
-          </CardTitle>
+      <CardDescription className="text-[14px]">
+        {game.description || "Ready for your next game night?"}
+      </CardDescription>
+    </CardHeader>
 
-          <CardDescription className="text-base">
-            {game.description || "Ready for your next game night?"}
-          </CardDescription>
-        </CardHeader>
+  </div>
 
-        <CardContent className="space-y-6">
+  {/* Everything Else Stays The Same */}
+  <CardContent className="space-y-6">
 
-          {/* Game Specifications */}
-          <div className="grid grid-cols-3 gap-3 text-center">
+    {/* Game Specifications */}
+    <div className="grid grid-cols-3 gap-3 text-center">
 
-            <div className="rounded-base border-2 border-border bg-blue-100 p-4 shadow-shadow">
-              <p className="text-2xl font-black">
-                {game.min_players ?? "—"}
-              </p>
-              <p className="text-xs font-bold">Min Players</p>
-            </div>
+      <div className="rounded-base border-2 border-border bg-blue-100 p-4 shadow-shadow">
+        <p className="text-2xl font-black">
+          {game.min_players ?? "—"}
+        </p>
+        <p className="text-xs font-bold">Min Players</p>
+      </div>
 
-            <div className="rounded-base border-2 border-border bg-yellow-100 p-4 shadow-shadow">
-              <p className="text-2xl font-black">
-                {game.max_players ?? "—"}
-              </p>
-              <p className="text-xs font-bold">Max Players</p>
-            </div>
+      <div className="rounded-base border-2 border-border bg-yellow-100 p-4 shadow-shadow">
+        <p className="text-2xl font-black">
+          {game.max_players ?? "—"}
+        </p>
+        <p className="text-xs font-bold">Max Players</p>
+      </div>
 
-            <div className="rounded-base border-2 border-border bg-pink-100 p-4 shadow-shadow">
-              <p className="text-2xl font-black">
-                {game.play_time ?? "—"}
-              </p>
-              <p className="text-xs font-bold">Minutes</p>
-            </div>
+      <div className="rounded-base border-2 border-border bg-pink-100 p-4 shadow-shadow">
+        <p className="text-2xl font-black">
+          {game.play_time ?? "—"}
+        </p>
+        <p className="text-xs font-bold">Minutes</p>
+      </div>
 
-          </div>
+    </div>
 
-          {/* Stock Information */}
-          <div className="flex items-center justify-between border-y-2 border-border py-4">
-            <span className="font-bold">Available Stock</span>
-            <span className="text-xl font-black">
-              {game.stock}
-            </span>
-          </div>
+    {/* Stock Information */}
+    <div className="flex items-center justify-between border-y-2 border-border py-4">
+      <span className="font-bold">Available Stock</span>
+      <span className="text-xl font-black">
+        {game.stock}
+      </span>
+    </div>
 
-          {/* Borrow Action */}
-          {user ? (
-            <BorrowButton
-              gameId={game.id}
-              disabled={game.stock < 1}
-            />
-          ) : (
+    {/* Borrow Action */}
+    {user ? (
+      <BorrowButton
+        gameId={game.id}
+        disabled={game.stock < 1}
+      />
+    ) : (
+      <Link href="/login">
+        <Button variant="neutral">
+          Login to Request
+        </Button>
+      </Link>
+    )}
 
-              <Link href="/login">
-                <Button variant="neutral">
-                  Login to Request
-                </Button>
-              </Link>
+  </CardContent>
+</Card>
 
-          )}
-
-        </CardContent>
-      </Card>
     </div>
   );
 }

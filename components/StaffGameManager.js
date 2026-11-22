@@ -7,6 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel } from "@/components/ui/field";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 import {
   Card,
@@ -21,12 +31,43 @@ export default function StaffGameManager({ initialGames }) {
   const [form, setForm] = useState({
     title: "",
     description: "",
-    category: "",
     stock: 1,
     image_url: "",
+    min_players: "",
+    max_players: "",
+    play_time: "",
   });
 
   const [message, setMessage] = useState("");
+  const [deletingGameId, setDeletingGameId] = useState(null);
+  const [selectedGame, setSelectedGame] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
+
+  async function deleteGame() {
+    if (!selectedGame) return;
+
+    const game = selectedGame;
+    setDeletingGameId(game.id);
+    setDeleteError("");
+    setMessage("");
+    try {
+      const res = await fetch(`/api/games/${game.id}`, { method: "DELETE" });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setDeleteError(data.error || "Could not delete game.");
+        return;
+      }
+
+      setGames((currentGames) => currentGames.filter((item) => item.id !== game.id));
+      setMessage(`${game.title} deleted from inventory.`);
+      setSelectedGame(null);
+    } catch {
+      setDeleteError("Could not delete game. Please try again.");
+    } finally {
+      setDeletingGameId(null);
+    }
+  }
 
   async function addGame(e) {
     e.preventDefault();
@@ -38,6 +79,9 @@ export default function StaffGameManager({ initialGames }) {
       body: JSON.stringify({
         ...form,
         stock: Number(form.stock),
+        min_players: form.min_players === "" ? null : Number(form.min_players),
+        max_players: form.max_players === "" ? null : Number(form.max_players),
+        play_time: form.play_time === "" ? null : Number(form.play_time),
       }),
     });
 
@@ -52,9 +96,11 @@ export default function StaffGameManager({ initialGames }) {
     setForm({
       title: "",
       description: "",
-      category: "",
       stock: 1,
       image_url: "",
+      min_players: "",
+      max_players: "",
+      play_time: "",
     });
 
     setMessage("Game added successfully.");
@@ -62,12 +108,15 @@ export default function StaffGameManager({ initialGames }) {
 
   const fields = [
     { name: "title", label: "Game title", placeholder: "Enter game title" },
-    { name: "category", label: "Category", placeholder: "e.g. Strategy, Party" },
     { name: "stock", label: "Stock quantity", placeholder: "Enter quantity", type: "number" },
+    { name: "min_players", label: "Minimum players", placeholder: "e.g. 2", type: "number" },
+    { name: "max_players", label: "Maximum players", placeholder: "e.g. 6", type: "number" },
+    { name: "play_time", label: "Play time (minutes)", placeholder: "e.g. 45", type: "number" },
     { name: "image_url", label: "Picture URL", placeholder: "https://example.com/game-cover.jpg" },
   ];
 
   return (
+    <>
     <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
 
       {/* Add Game Form */}
@@ -91,6 +140,7 @@ export default function StaffGameManager({ initialGames }) {
                   type={field.type || "text"}
                   placeholder={field.placeholder}
                   min={field.type === "number" ? "0" : undefined}
+                  step={field.type === "number" ? "1" : undefined}
                   required={field.name === "title"}
                   value={form[field.name]}
                   onChange={(e) =>
@@ -174,15 +224,26 @@ export default function StaffGameManager({ initialGames }) {
 
                 <div>
                   <h3 className="font-black">{game.title}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {game.category || "Board Game"}
-                  </p>
                 </div>
               </div>
 
-              <span className="shrink-0 border-2 border-black bg-[#C9F2D0] px-3 py-1 text-sm font-black">
-                Stock: {game.stock}
-              </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="border-2 border-black bg-[#C9F2D0] px-3 py-1 text-sm font-black">
+                  Stock: {game.stock}
+                </span>
+                <Button
+                  type="button"
+                  variant="neutral"
+                  size="sm"
+                  disabled={deletingGameId === game.id}
+                  onClick={() => {
+                    setDeleteError("");
+                    setSelectedGame(game);
+                  }}
+                >
+                  {deletingGameId === game.id ? "Deleting…" : "Delete"}
+                </Button>
+              </div>
             </CardContent>
           </Card>
         ))}
@@ -195,5 +256,47 @@ export default function StaffGameManager({ initialGames }) {
       </div>
 
     </div>
+
+    <AlertDialog
+      open={!!selectedGame}
+      onOpenChange={(open) => {
+        if (!open && deletingGameId === null) setSelectedGame(null);
+      }}
+    >
+      <AlertDialogContent className="rounded-md border-2 border-black shadow-[5px_5px_0px_0px_#000]">
+        <AlertDialogHeader>
+          <AlertDialogTitle className="text-xl font-black">
+            Delete game?
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            Are you sure you want to delete <b>{selectedGame?.title}</b> from the inventory? This action cannot be undone.
+          </AlertDialogDescription>
+          {deleteError && (
+            <p className="text-sm font-bold text-red-700" role="alert">
+              {deleteError}
+            </p>
+          )}
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel
+            disabled={deletingGameId !== null}
+            className="border-2 border-black font-bold shadow-[3px_3px_0px_0px_#000]"
+          >
+            Cancel
+          </AlertDialogCancel>
+          <AlertDialogAction
+            onClick={(event) => {
+              event.preventDefault();
+              deleteGame();
+            }}
+            disabled={deletingGameId !== null}
+            className="border-2 border-black bg-red-400 font-bold text-black shadow-[3px_3px_0px_0px_#000] hover:bg-red-500"
+          >
+            {deletingGameId !== null ? "Deleting…" : "Yes, delete"}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }
