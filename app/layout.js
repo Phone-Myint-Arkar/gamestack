@@ -1,5 +1,6 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/footer";
 
 export const metadata = {
   title: "GameStack",
@@ -14,6 +15,7 @@ export default function RootLayout({ children }) {
         <main className="mx-auto min-h-[calc(100vh-72px)] max-w-6xl px-5 py-8">
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );
